@@ -1,5 +1,6 @@
-#docker compose up -d
-#sudo cat /var/lib/docker/volumes/jenkins_jenkins_data/_data/secrets/initialAdminPassword
+#Start jenkins container
+docker compose up -d
+sudo cat /var/lib/docker/volumes/jenkins_jenkins_data/_data/secrets/initialAdminPassword
 
 Jenkins URL: http://localhost:8080/
 
@@ -13,8 +14,7 @@ DEBUG=localtunnel:* lt --port 8080
 ## Install CloudFlare
 sudo npm install --global cf --> not correct
 sudo npm i -g cloudflared
-
-Jenkins URL: https://thereof-desert-compete-engage.trycloudflare.com 
+cloudflared tunnel --url http://localhost:8080
 
 ## Install 
 docker exec -u root -it jenkins-jenkins-1 bash
@@ -40,8 +40,7 @@ apt-get update && apt-get install -y trivy
 curl https://static.snyk.io/cli/latest/snyk-linux -o /usr/local/bin/snyk
 chmod +x /usr/local/bin/snyk
 
-
-
+# Install htmlhint
 apt-get update && apt-get install -y nodejs npm
 npm install -g htmlhint
 
