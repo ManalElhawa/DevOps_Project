@@ -33,3 +33,7 @@ Fix: Install cloudflare command to use it to creare a tunnel and updated the jen
 To monitor jenkins using prometheus and grafana
 Install Prometheus metrics plugin in jenkins
 https://thereof-desert-compete-engage.trycloudflare.com/prometheus/
+
+========================================================
+
+Since you removed the redundant DependsOn lines around lines 375 and 430 (W3005) and cannot change the DB password parameter (W1011), the remaining cfn-lint warning (W1011 on line 139) is what is still triggering exit code 4. You can tell cfn-lint to ignore W1011 so cfn-lint still catches all real errors (E...) and other warnings while letting the DB password parameter pass.git config pull.rebase false
